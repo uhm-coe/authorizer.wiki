@@ -141,7 +141,7 @@ function update_authorizer_custom_role( $default_role, $user_data ) {
 		$group_to_role_mapping = array(
 			'mycollege-faculty-staff' => 'facstaff',
 			// Add more mappings here, if needed, in this format:
-			// 'UH Grouping' => 'WordPress role',
+			// 'uh-grouping' => 'wordpress_role',
 		);
 		foreach ( $group_to_role_mapping as $group => $role ) {
 			if (
@@ -165,3 +165,50 @@ add_filter( 'authorizer_custom_role', 'update_authorizer_custom_role', 10, 2 );
 
 Everything should be configured now, so go ahead and test with a new user logging in to verify that they got their role correctly assigned. After they log in, you should see their entry listed in the Authorizer Approved User list, with their new role correctly assigned:
 [[images/approved-users.png]]
+
+# Appendix 1: Restrict Access to Specific UH Groupings
+
+You can also configure Authorizer to only allow new logins from members of a specific UH Grouping:
+
+1. Navigate to `WordPress Dashboard > Authorizer > Login Access`.
+1. Configure the following options:
+   - __Who can log into the site?__: :radio_button: Only approved users
+1. In your active WordPress theme, add the following PHP code to automatically approve new users if they have the specified UH Grouping in their CAS attributes. _(If you don't know where else to put it, add this code to your theme's `functions.php` file.)
+```
+/**
+ * Filter whether to automatically approve the currently logging in user
+ * based on any of their user attributes.
+ *
+ * @hook authorizer_automatically_approve_login
+ *
+ * @param bool  $automatically_approve_login
+ *   Whether to automatically approve the currently logging in user.
+ * @param array $user_data User data returned from external service.
+ */
+function approve_uh_groupings( $automatically_approve_login, $user_data ) {
+	// Automatically approve logins for CAS users with any of the following
+	// uhReleasedGrouping values:
+	if ( isset( $user_data['cas_attributes']['uhReleasedGrouping'] ) ) {
+		$approved_groups = array(
+			'mycollege-faculty-staff',
+			// Add more UH Groupings here, if needed, in this format:
+			// 'uh-grouping',
+		);
+		foreach ( $approved_groups as $approved_group ) {
+			if (
+				$approved_group === $user_data['cas_attributes']['uhReleasedGrouping'] ||
+				(
+					is_array( $user_data['cas_attributes']['uhReleasedGrouping'] ) &&
+					array_search( $approved_group, $user_data['cas_attributes']['uhReleasedGrouping'] ) !== false
+				)
+			) {
+				$automatically_approve_login = true;
+			}
+		}
+	}
+
+	return $automatically_approve_login;
+}
+add_filter( 'authorizer_automatically_approve_login', 'approve_uh_groupings', 10, 2 );
+
+```
