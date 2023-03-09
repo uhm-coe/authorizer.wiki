@@ -1,5 +1,5 @@
 1. Register your WordPress website with ITS so that it is allowed to use UH Logins:
-   [https://www.hawaii.edu/bwiki/display/UHIAM/Web+App+Registration+Form](https://www.hawaii.edu/bwiki/display/UHIAM/Web+App+Registration+Form)
+   [https://uhawaii.atlassian.net/wiki/spaces/UHIAM/pages/13403115/Web+App+Registration+Form](https://uhawaii.atlassian.net/wiki/spaces/UHIAM/pages/13403115/Web+App+Registration+Form)
 
    _(If you are planning on integrating UH Groupings, make sure to select `Authentication plus additional information is required` when filling out the form (in order to have access to the `uhReleasedGroupings` attribute)._
 
