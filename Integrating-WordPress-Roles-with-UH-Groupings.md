@@ -28,7 +28,7 @@ To get us started, let's use the following example scenario:
 ## Step 2: Create your UH Groupings
 
 1. If you don't already have a UH Grouping created, request one here:
-	[https://www.hawaii.edu/bwiki/display/UHIAM/UH+Groupings+Request+Form](https://www.hawaii.edu/bwiki/display/UHIAM/UH+Groupings+Request+Form)
+	[https://uhawaii.atlassian.net/wiki/spaces/UHIAM/pages/13403213/UH+Groupings](https://uhawaii.atlassian.net/wiki/spaces/UHIAM/pages/13403213/UH+Groupings)
 
 1. Log into [UH Groupings](https://www.hawaii.edu/its/uhgroupings/) and click on __Groupings__:
 [[images/uh-groupings-home.png]]
